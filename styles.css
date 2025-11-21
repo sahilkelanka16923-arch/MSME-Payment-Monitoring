@@ -1,0 +1,315 @@
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --info-color: #0dcaf0;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card {
+    border-left: 4px solid;
+    padding: 20px;
+}
+
+.stat-card.primary {
+    border-left-color: var(--primary-color);
+}
+
+.stat-card.success {
+    border-left-color: var(--success-color);
+}
+
+.stat-card.info {
+    border-left-color: var(--info-color);
+}
+
+.stat-card.warning {
+    border-left-color: var(--warning-color);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* Slicer Styles */
+.slicer-group {
+    margin-bottom: 20px;
+}
+
+.slicer-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+.slicer-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    margin: 3px 0;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.slicer-item:hover {
+    background-color: #e9ecef;
+}
+
+.slicer-item input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.slicer-item.selected {
+    background-color: #cfe2ff;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* Decomposition Tree Styles */
+.tree-container {
+    overflow-x: auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.tree-node {
+    margin: 10px 0;
+    padding-left: 30px;
+    position: relative;
+}
+
+.tree-node::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 50%;
+    width: 2px;
+    background-color: #dee2e6;
+}
+
+.tree-node-content {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: white;
+    border: 2px solid #dee2e6;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.tree-node-content:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tree-node-content.expanded {
+    border-color: var(--primary-color);
+    background-color: #cfe2ff;
+}
+
+.tree-node-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.tree-node-value {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.tree-toggle {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    margin-right: 5px;
+    font-size: 12px;
+}
+
+.tree-children {
+    margin-left: 20px;
+}
+
+/* Hierarchy Selector */
+.hierarchy-badge {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #dee2e6;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.hierarchy-badge:hover {
+    border-color: var(--primary-color);
+}
+
+.hierarchy-badge.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.hierarchy-badge .badge-number {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+.hierarchy-badge.active .badge-number {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+/* Table Styles */
+#dataTable {
+    font-size: 0.9rem;
+}
+
+#dataTable thead th {
+    background-color: #495057;
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+#dataTable thead th:hover {
+    background-color: #343a40;
+}
+
+#dataTable thead th::after {
+    content: '⇅';
+    position: absolute;
+    right: 10px;
+    opacity: 0.5;
+}
+
+#dataTable tbody tr {
+    transition: background-color 0.2s;
+}
+
+#dataTable tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+/* Pagination */
+.pagination-btn {
+    margin: 0 5px;
+    padding: 5px 15px;
+    border: 1px solid #dee2e6;
+    background-color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.pagination-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .tree-node {
+        padding-left: 15px;
+    }
+    
+    .tree-children {
+        margin-left: 10px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
